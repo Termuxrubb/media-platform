@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101028">
+<title>Shaurya Video</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<style>
+:root{--bg:#101028;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#f4f3ff;--mu:#a3a2cf;--a:#ff7a59;--b:#ffcf5c;--c:#4de0c8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(700px 480px at 100% -10%,#c2417a 0,transparent 60%),radial-gradient(700px 500px at -10% 110%,#0e8f99 0,transparent 55%),var(--bg);padding-top:env(safe-area-inset-top)}
+#app{height:100%;max-width:600px;margin:auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;box-shadow:0 0 26px rgba(255,122,89,.5)}
+h1{font-size:20px;margin:0}small{color:var(--mu);font-size:12px}
+main{flex:1;min-height:0;overflow-y:auto;padding:0 16px 12px}
+section{display:none}section.on{display:block}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+input{width:100%;font:inherit;color:var(--tx);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:13px;outline:none;margin-bottom:10px}
+input:focus{border-color:var(--c)}
+.row{display:flex;gap:8px;align-items:center}.row input{margin:0}
+.ib{background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px 14px;font-size:15px}
+.btn{width:100%;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:16px;color:#25102a;background:linear-gradient(135deg,var(--a),var(--b))}
+.btn:disabled{opacity:.6}
+#msg{color:var(--mu);font-size:14px;min-height:20px;margin:0 2px 10px}
+#th{width:100%;border-radius:14px;max-height:230px;object-fit:cover;background:#000;margin-top:10px}
+#ttl{font-weight:700;margin:10px 0 2px;overflow-wrap:anywhere}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.q{background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:9px 14px;font-size:14px}
+.q.on{background:linear-gradient(135deg,var(--c),#8fe9ff);color:#10222a;border-color:transparent;font-weight:700}
+#cap{white-space:pre-wrap;margin-top:10px;line-height:1.5}
+.item{display:flex;gap:12px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px}
+.item img{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#000;flex:none}
+.grow{flex:1;min-width:0}.t{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
+.pc b{font-size:17px;margin-right:6px}
+.acts{display:flex;gap:6px;margin-top:8px}.acts .ib{padding:7px 12px;font-size:13px}
+.empty{text-align:center;color:var(--mu);padding:50px 10px}
+nav{display:flex;margin:0 12px calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:22px;background:var(--glass);border:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;color:var(--mu);border-radius:16px;padding:8px 0;font-size:11px;position:relative}
+nav button span{display:block;font-size:20px}
+nav button.on{color:#25102a;background:linear-gradient(135deg,var(--a),var(--b));font-weight:700}
+#badge{position:absolute;top:2px;right:18%;background:#ff3b6b;color:#fff;border-radius:10px;font-size:10px;padding:1px 6px}
+#player{position:fixed;inset:0;background:#000;z-index:9;display:none;flex-direction:column}
+#player.on{display:flex}#player video{flex:1;min-height:0;width:100%}
+#player .ib{margin:10px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b2760;border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;max-width:88%;z-index:10}
+#toast.on{opacity:1}
+.acts{flex-wrap:wrap}.ph{width:84px;height:84px;border-radius:12px;background:rgba(0,0,0,.4);display:grid;place-items:center;font-size:30px;flex:none}#dlg{position:fixed;inset:0;background:rgba(8,6,30,.88);display:grid;place-items:center;padding:20px;z-index:11}#dlg .card{width:100%;max-width:380px;background:#1c1840;margin:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#25102a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></div><div><h1>Shaurya Video</h1><small>Paste a link, get the video</small></div></header>
+  <main>
+    <section id="home" class="on">
+      <div class="card">
+        <div class="row" style="margin-bottom:10px"><input id="url" placeholder="Paste video link here" autocomplete="off"><button class="ib" onclick="pasteIt()">Paste</button></div>
+        <button class="btn" id="go" onclick="getInfo()">Get video</button>
+      </div>
+      <div id="msg"></div>
+      <div class="card" id="prev" hidden>
+        <button class="ib" onclick="goBack()">← Back</button>
+        <img id="th" alt=""><div id="ttl"></div><small id="meta"></small>
+        <div class="qs" id="qs"></div>
+        <input id="lockpw" type="password" placeholder="Lock with a password (optional)" autocomplete="off">
+        <button class="btn" onclick="startDl()">Download</button>
+        <div class="acts"><button class="ib" id="cb" onclick="caption()">AI caption</button><button class="ib" id="cc" hidden onclick="copyCap()">Copy caption</button></div>
+        <div id="cap"></div>
+      </div>
+      <small style="display:block;text-align:center">Download only videos you own or have permission to use.</small>
+    </section>
+    <section id="dls"><small style="display:block;margin:0 2px 10px">Closed the app? Downloads keep going on the server and continue when you open the app again.</small><div id="dlist"></div></section>
+    <section id="sv"><div id="slist"></div></section>
+    <section id="pf">
+      <div class="card">
+        <b>Setup</b><p><small>Saved only on this phone.</small></p>
+        <input id="k" type="password" placeholder="AI key" autocomplete="off">
+        <input id="s" placeholder="Server link (http://...)" autocomplete="off">
+        <button class="btn" onclick="saveSet()">Save</button>
+        <button class="btn" id="inst" hidden style="margin-top:10px" onclick="install()">Install app</button>
+      </div>
+      <div class="card"><b id="stat">Saved videos</b><div class="acts"><button class="ib" onclick="wipe()">Delete all saved</button></div></div>
+    </section>
+  </main>
+  <nav>
+    <button id="n-home" class="on" onclick="tab('home')"><span>🏠</span>Home</button>
+    <button id="n-dls" onclick="tab('dls')"><span>⬇️</span>Downloads<b id="badge" hidden></b></button>
+    <button id="n-sv" onclick="tab('sv')"><span>💾</span>Saved</button>
+    <button id="n-pf" onclick="tab('pf')"><span>👤</span>Profile</button>
+  </nav>
+</div>
+<div id="player"><video id="pv" controls playsinline></video><button class="ib" onclick="closePlayer()">Close</button></div>
+<div id="dlg" hidden><div class="card"><b id="dt"></b><p><small id="dx"></small></p><input id="dp" type="password" autocomplete="off"><div class="row"><button class="btn" id="dok">OK</button><button class="ib" id="dno">Cancel</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return ""}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const srv=()=>store.get("srv").replace(/\/+$/,"");
+const clean=m=>String(m).replace(/gemini|google/ig,"AI");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mb=b=>b?(b/1048576).toFixed(1)+" MB":"-";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let cur="",info=null,sel=null,jobs=[],uid=Date.now(),saved=[];
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
+function tab(n){["home","dls","sv","pf"].forEach(x=>{$(x).classList.toggle("on",x===n);$("n-"+x).classList.toggle("on",x===n)});if(n==="sv")renderSaved();if(n==="pf")renderProfile();if(n==="dls")renderDl()}
+
+/* storage in the app (stays even if gallery file is deleted) */
+const db=new Promise((res,rej)=>{const q=indexedDB.open("sv",2);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains("v"))d.createObjectStore("v",{keyPath:"id"});if(!d.objectStoreNames.contains("j"))d.createObjectStore("j",{keyPath:"id"})};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const tx=async(m,f,n="v")=>{const d=await db;return new Promise((res,rej)=>{const t=d.transaction(n,m),o=f(t.objectStore(n));t.oncomplete=()=>res(o.result);t.onerror=()=>rej(t.error)})};
+const put=r=>tx("readwrite",s=>s.put(r)),all=()=>tx("readonly",s=>s.getAll()),del=id=>tx("readwrite",s=>s.delete(id)),clr=()=>tx("readwrite",s=>s.clear()),putJ=r=>tx("readwrite",s=>s.put(r),"j"),allJ=()=>tx("readonly",s=>s.getAll(),"j"),delJ=id=>tx("readwrite",s=>s.delete(id),"j");
+
+/* home */
+async function pasteIt(){try{$("url").value=await navigator.clipboard.readText()}catch(e){$("msg").textContent="Press and hold the box to paste."}}
+async function getInfo(){
+  const u=$("url").value.trim();
+  if(!u){$("msg").textContent="Paste a video link first.";return}
+  if(!srv()){tab("pf");toast("Add your server link first");return}
+  $("go").disabled=true;$("msg").textContent="Reading the link...";hidePrev();
+  try{
+    const r=await fetch(srv()+"/info?url="+encodeURIComponent(u));const j=await r.json();
+    if(!r.ok)throw new Error(j.error||"Something went wrong");
+    cur=u;info=j;
+    $("th").src=j.thumb||"";$("th").hidden=!j.thumb;$("ttl").textContent=j.title||"Video";
+    const d=j.duration?Math.floor(j.duration/60)+":"+String(Math.floor(j.duration%60)).padStart(2,"0"):"";
+    $("meta").textContent=[j.uploader,d].filter(Boolean).join("  |  ");
+    const os=j.options;sel=os.filter(o=>parseInt(o.label)<=720).pop()||os[0];
+    $("qs").innerHTML=os.map((o,i)=>`<button class="q${o===sel?" on":""}" onclick="pick(${i})">${o.label}${o.size?" · "+mb(o.size):""}</button>`).join("");
+    $("prev").hidden=false;$("msg").textContent="";
+  }catch(e){$("msg").textContent=clean(e.message)+". Check the link and your server."}
+  $("go").disabled=false;
+}
+function pick(i){sel=info.options[i];[...$("qs").children].forEach((b,x)=>b.classList.toggle("on",x===i))}
+function hidePrev(){$("prev").hidden=true;$("cap").textContent="";$("cc").hidden=true}
+function goBack(){hidePrev()}
+function startDl(){
+  const pw=$("lockpw").value;
+  if(pw&&!canLock){toast("Password lock needs https or the app");return}
+  if(pw&&pw.length<4){toast("Use at least 4 characters");return}
+  const j={id:++uid,pw,url:cur,title:info.title||"Video",thumb:info.thumb,label:sel.label,h:sel.h,size:sel.size||0,stage:1,done:0,total:sel.size||0,ctrl:new AbortController(),cancel:false,error:""};
+  jobs.unshift(j);run(j);
+  $("url").value="";$("lockpw").value="";hidePrev();
+  toast("Added to Downloads");renderDl();
+}
+
+/* downloads */
+const pct=j=>j.stage===1?(j.total?Math.min(j.done/j.total,.99):0)*50:50+(j.total?Math.min(j.done/j.total,1):0)*50;
+const fatal=m=>{const e=new Error(m);e.fatal=true;return e};
+async function run(j){
+  try{
+    const s=srv();let r,d;
+    if(!j.sid){
+      r=await fetch(s+"/start?url="+encodeURIComponent(j.url)+"&h="+j.h+"&size="+j.size,{signal:j.ctrl.signal});
+      d=await r.json();if(!r.ok)throw fatal(d.error||"Could not start");
+      j.sid=d.id;await putJ({id:j.id,url:j.url,title:j.title,thumb:j.thumb,label:j.label,h:j.h,size:j.size,sid:j.sid,lock:!!j.pw});
+    }
+    j.stage=1;
+    for(;;){
+      r=await fetch(s+"/status/"+j.sid,{signal:j.ctrl.signal});d=await r.json();
+      j.done=d.done||0;j.total=d.total||j.total;
+      if(d.status==="ready"){j.fsize=d.size;break}
+      if(d.status!=="preparing")throw fatal(d.error==="Job not found"?"Server restarted. Please start again.":(d.error||"Server could not get this video"));
+      await sleep(600);
+    }
+    j.stage=2;j.done=0;j.total=j.fsize;
+    r=await fetch(s+"/file/"+j.sid,{signal:j.ctrl.signal});
+    if(!r.ok)throw r.status===404?fatal("Server no longer has this file. Start again."):new Error("File transfer failed");
+    const rd=r.body.getReader(),parts=[];
+    for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);j.done+=x.value.length}
+    const blob=new Blob(parts,{type:"video/mp4"});
+    const rec={id:Date.now()+"-"+j.id,title:j.title,thumb:j.thumb,label:j.label,size:blob.size,date:Date.now()};
+    if(j.pw){j.locking=true;Object.assign(rec,await encBlob(blob,j.pw),{locked:true})}else rec.blob=blob;
+    await put(rec);await delJ(j.id);fetch(s+"/cancel/"+j.sid).catch(()=>{});
+    jobs=jobs.filter(x=>x!==j);toast("Saved: "+j.title);
+  }catch(e){
+    if(j.cancel)return;
+    j.retry=(j.retry||0)+1;
+    if(!e.fatal&&j.sid&&j.retry<=5){j.locking=false;await sleep(2000);return run(j)}
+    j.error=clean(e.message);delJ(j.id).catch(()=>{});
+  }
+  renderDl();
+}
+async function restore(){
+  if(!srv())return;
+  let a=[];try{a=await allJ()}catch(e){}
+  for(const r of a){
+    if(jobs.some(x=>x.id===r.id))continue;
+    let pw="";
+    if(r.lock){
+      pw=await dlg("Enter password","Resume locked download: "+r.title,true,"Continue")||"";
+      if(pw.length<4){await delJ(r.id);fetch(srv()+"/cancel/"+r.sid).catch(()=>{});continue}
+    }
+    const j={...r,pw,stage:1,done:0,total:r.size||0,ctrl:new AbortController(),cancel:false,error:""};
+    jobs.push(j);run(j);
+  }
+  renderDl();
+}
+function cancelJob(id){
+  const j=jobs.find(x=>x.id===id);if(!j)return;
+  if(!j.error){j.cancel=true;j.ctrl.abort();if(j.sid)fetch(srv()+"/cancel/"+j.sid).catch(()=>{})}
+  delJ(j.id).catch(()=>{});
+  jobs=jobs.filter(x=>x!==j);toast(j.error?"Removed":"Cancelled");renderDl();
+}
+function renderDl(){
+  const n=jobs.filter(j=>!j.error).length;$("badge").textContent=n;$("badge").hidden=!n;
+  if(!$("dls").classList.contains("on"))return;
+  $("dlist").innerHTML=jobs.length?jobs.map(j=>{
+    const p=pct(j);
+    const line=j.error?"Failed: "+esc(j.error):j.locking?"Locking with password...":(j.stage===1?"Step 1/2 · Preparing on server · ":"Step 2/2 · Saving to phone · ")+mb(j.done)+" / "+mb(j.total);
+    return `<div class="item"><img src="${j.thumb||""}" alt=""><div class="grow"><div class="t">${esc(j.title)}</div><small>${j.label}</small><div class="bar"><i style="width:${j.error?0:p}%"></i></div><div class="pc">${j.error?"":"<b>"+p.toFixed(1)+"%</b>"}<small>${line}</small></div></div><button class="ib" onclick="cancelJob(${j.id})">${j.error?"Remove":"Cancel"}</button></div>`}).join(""):'<div class="empty">No active downloads</div>';
+}
+setInterval(renderDl,500);
+
+/* password lock (AES-256, one password per video) */
+const canLock=!!(window.crypto&&crypto.subtle);
+if(!canLock)$("lockpw").hidden=true;
+const te=new TextEncoder();
+async function keyFrom(pw,salt){const m=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:200000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function encBlob(blob,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await keyFrom(pw,salt);return {salt,iv,enc:await crypto.subtle.encrypt({name:"AES-GCM",iv},k,await blob.arrayBuffer())}}
+async function decBlob(v,pw){const k=await keyFrom(pw,v.salt);return new Blob([await crypto.subtle.decrypt({name:"AES-GCM",iv:v.iv},k,v.enc)],{type:"video/mp4"})}
+function dlg(t,x,input,ok){return new Promise(res=>{
+  $("dt").textContent=t;$("dx").textContent=x||"";$("dp").hidden=!input;$("dp").value="";$("dok").textContent=ok||"OK";$("dlg").hidden=false;if(input)$("dp").focus();
+  const done=v=>{$("dlg").hidden=true;$("dok").onclick=$("dno").onclick=null;res(v)};
+  $("dok").onclick=()=>done(input?$("dp").value:true);$("dno").onclick=()=>done(null);
+})}
+$("dp").addEventListener("keydown",e=>{if(e.key==="Enter")$("dok").click()});
+
+/* saved */
+async function renderSaved(){
+  saved=(await all()).sort((a,b)=>b.date-a.date);
+  $("slist").innerHTML=saved.length?saved.map(v=>{const L=v.locked;
+    return `<div class="item">${L?'<div class="ph">🔒</div>':`<img src="${v.thumb||""}" alt="" onclick="play('${v.id}')">`}<div class="grow"><div class="t">${L?"Locked video":esc(v.title)}</div><small>${v.label} · ${mb(v.size)} · ${new Date(v.date).toLocaleDateString()}</small><div class="acts"><button class="ib" onclick="play('${v.id}')">${L?"Unlock & play":"Play"}</button><button class="ib" onclick="exportV('${v.id}')">Export</button><button class="ib" onclick="${L?"unlockV":"lockV"}('${v.id}')">${L?"Remove lock":"Lock"}</button><button class="ib" onclick="rm('${v.id}')">Delete</button></div></div></div>`}).join(""):'<div class="empty">Nothing saved yet</div>';
+}
+async function getBlob(v){
+  if(!v.locked)return v.blob;
+  if(!canLock){toast("Unlocking needs https or the app");return null}
+  const pw=await dlg("Enter password","This video is locked.",true,"Unlock");
+  if(!pw)return null;
+  try{return await decBlob(v,pw)}catch(e){toast("Wrong password");return null}
+}
+async function play(id){const v=saved.find(x=>x.id===id);if(!v)return;const b=await getBlob(v);if(!b)return;$("pv").src=URL.createObjectURL(b);$("player").classList.add("on");$("pv").play().catch(()=>{})}
+function closePlayer(){const p=$("pv");p.pause();URL.revokeObjectURL(p.src);p.removeAttribute("src");$("player").classList.remove("on")}
+async function exportV(id){
+  const v=saved.find(x=>x.id===id);if(!v)return;const b=await getBlob(v);if(!b)return;
+  const f=new File([b],(v.title||"video").replace(/[^\w\- ]+/g,"").trim().slice(0,60)+".mp4",{type:"video/mp4"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+}
+async function lockV(id){
+  const v=saved.find(x=>x.id===id);if(!v)return;
+  if(!canLock){toast("Password lock needs https or the app");return}
+  const pw=await dlg("Set a password","Only this video will use it. If you forget it, the video cannot be opened.",true,"Lock");
+  if(!pw)return;if(pw.length<4){toast("Use at least 4 characters");return}
+  const {blob,...rest}=v;await put({...rest,locked:true,...await encBlob(blob,pw)});toast("Locked");renderSaved();
+}
+async function unlockV(id){
+  const v=saved.find(x=>x.id===id);if(!v)return;
+  const b=await getBlob(v);if(!b)return;
+  const {salt,iv,enc,locked,...rest}=v;await put({...rest,blob:b});toast("Lock removed");renderSaved();
+}
+async function rm(id){if(!await dlg("Delete this video?","It will be removed from the app.",false,"Delete"))return;await del(id);renderSaved()}
+async function wipe(){if(!await dlg("Delete all saved videos?","This cannot be undone.",false,"Delete all"))return;await clr();renderProfile();toast("All saved videos deleted")}
+
+/* profile */
+async function renderProfile(){
+  $("k").value=store.get("key");$("s").value=store.get("srv");
+  const a=await all();$("stat").textContent=a.length+" saved video"+(a.length===1?"":"s")+" · "+mb(a.reduce((t,v)=>t+v.size,0));
+}
+function saveSet(){store.set("key",$("k").value.trim());store.set("srv",$("s").value.trim());toast("Saved")}
+if(!store.get("srv")&&location.protocol.indexOf("http")===0)store.set("srv",location.origin);
+if(!store.get("srv")||!store.get("key")){tab("pf");toast("Add your server link and AI key")}
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
+let ip;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("inst").hidden=false});
+function install(){if(ip){ip.prompt();ip=null;$("inst").hidden=true}}
+(function(){
+  const q=new URLSearchParams(location.search);
+  const m=[q.get("url"),q.get("text"),q.get("title")].join(" ").match(/https?:\/\/[^\s]+/);
+  if(m){$("url").value=m[0];history.replaceState({},"",location.pathname);tab("home");setTimeout(()=>{if(srv())getInfo()},300)}
+})();
+
+/* AI caption */
+async function ai(prompt){
+  const key=store.get("key");
+  if(!key){tab("pf");throw new Error("Add your AI key first")}
+  const body=JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}]});
+  let r,j;
+  for(let i=0;i<4;i++){
+    r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"content-type":"application/json"},body});
+    j=await r.json();if(r.status!==503&&r.status!==429)break;await sleep(1500*(i+1));
+  }
+  if(!r.ok)throw new Error(clean(j.error&&j.error.message||r.status));
+  return j.candidates[0].content.parts.map(p=>p.text||"").join("");
+}
+async function caption(){
+  $("cb").disabled=true;$("cap").textContent="Writing...";
+  try{const t=await ai("Write one catchy caption (max 20 words) and 8 hashtags for a short video.\nTitle: "+(info.title||"")+"\nDescription: "+(info.description||"")+"\nReply in the same language as the title. Plain text only.");$("cap").textContent=t.trim();$("cc").hidden=false}
+  catch(e){$("cap").textContent="Error: "+clean(e.message)}
+  $("cb").disabled=false;
+}
+function copyCap(){if(navigator.clipboard)navigator.clipboard.writeText($("cap").textContent);toast("Caption copied")}
+/* back button: never close the app by accident */
+let backAt=0;
+history.pushState({b:1},"");
+window.onpopstate=()=>{
+  if(!$("dlg").hidden){$("dno").click()}
+  else if($("player").classList.contains("on"))closePlayer();
+  else if(!$("prev").hidden)hidePrev();
+  else if(!$("home").classList.contains("on"))tab("home");
+  else if(jobs.some(j=>!j.error)&&Date.now()-backAt>2500){backAt=Date.now();toast("Downloads are running. Press back again to exit.")}
+  else{history.back();return}
+  history.pushState({b:1},"");
+};
+restore();
+</script>
+</body>
+</html>
